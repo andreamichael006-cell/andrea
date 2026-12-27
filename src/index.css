@@ -1,0 +1,55 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+    --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  }
+
+  .dark {
+    color-scheme: dark;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Subtle custom scrollbars for dock content on compact heights */
+.dock-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(139, 108, 179, 0.35) transparent;
+}
+.dock-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.dock-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(139, 108, 179, 0.35);
+  border-radius: 9999px;
+}
+.dock-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
